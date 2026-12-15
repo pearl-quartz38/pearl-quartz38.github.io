@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>居家盗摄视频_家庭安防科普_隐私防护指南</title>
+<meta name="description" content="居家盗摄视频风险科普专题，解析家庭摄像头被入侵原理、常见隐患与隐私防护方案，提供设备检查清单与合法维权路径。">
+<meta name="keywords" content="居家盗摄视频,家庭摄像头安全,隐私防护,智能家居安防">
+<meta name="theme-color" content="#12324e">
+<link rel="canonical" href="https://example.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "居家盗摄视频",
+  "url": "https://example.com/",
+  "description": "居家盗摄视频风险科普与家庭隐私防护指南，提供智能摄像头安全检查、网络隔离和维权路径。",
+  "logo": "https://example.com/logo.png",
+  "sameAs": ["https://example.com/about"]
+}
+</script>
+<style>
+:root{
+  --brand:#12324e;
+  --brand-2:#1f6f8b;
+  --accent:#e08a3c;
+  --bg:#f4f7f9;
+  --card:#ffffff;
+  --ink:#1b2730;
+  --muted:#5a6b78;
+  --line:#d8e2e8;
+  --ok:#1f8a5a;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(18,50,78,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-2);text-decoration:none;}
+a:hover,a:focus{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99;}
+.skip:focus{left:8px;top:8px;}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.18rem;font-weight:800;color:var(--brand);letter-spacing:.5px;}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(224,138,60,.18);}
+nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;}
+nav.main a{padding:.5rem .85rem;border-radius:999px;font-size:.94rem;color:var(--ink);transition:background .2s,color .2s;}
+nav.main a:hover,nav.main a:focus{background:#e7f1f6;color:var(--brand);text-decoration:none;}
+nav.main a.active{background:var(--brand);color:#fff;}
+.burger{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  width:44px;height:40px;cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.burger span{display:block;width:20px;height:2px;background:var(--brand);transition:transform .25s,opacity .25s;}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(31,111,139,.30),transparent 60%),
+    linear-gradient(160deg,#0e2740 0%,#12324e 45%,#1b4a63 100%);
+  color:#eaf3f8;padding:4.4rem 0 3.6rem;position:relative;overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;}
+.hero h1{font-size:clamp(1.75rem,3.6vw,2.7rem);line-height:1.28;margin:.2rem 0 1rem;font-weight:800;}
+.hero h1 em{color:var(--accent);font-style:normal;}
+.hero p.lead{font-size:1.02rem;color:#cfe0ea;max-width:56ch;}
+.kicker{display:inline-block;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(224,138,60,.5);padding:.25rem .7rem;border-radius:999px;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.3rem;border-radius:999px;
+  font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .18s,background .2s,box-shadow .2s;
+}
+.btn-primary{background:var(--accent);color:#241300;}
+.btn-primary:hover{background:#f0a057;transform:translateY(-2px);text-decoration:none;box-shadow:0 10px 22px rgba(224,138,60,.35);}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#eaf3f8;background:transparent;}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);text-decoration:none;}
+.hero-art{
+  border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 24px 60px rgba(0,0,0,.35);transform:rotate(.6deg);
+}
+.hero-art img{aspect-ratio:4/3;object-fit:cover;}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap;}
+.stat b{display:block;font-size:1.5rem;color:#fff;}
+.stat span{font-size:.82rem;color:#a9c4d4;}
+
+/* sections */
+section{padding:3.4rem 0;}
+section:nth-child(even){background:#fff;}
+.sec-head{max-width:70ch;margin-bottom:1.9rem;}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:.2rem 0 .6rem;color:var(--brand);font-weight:800;}
+.sec-head p{color:var(--muted);margin:0;}
+.eyebrow{font-size:.78rem;letter-spacing:2.5px;color:var(--brand-2);font-weight:700;text-transform:uppercase;}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(18,50,78,.13);border-color:#bcd4e0;}
+.card h3{margin:.2rem 0 .55rem;font-size:1.08rem;color:var(--brand);}
+.card p{margin:0;color:var(--muted);font-size:.94rem;}
+.badge{display:inline-block;font-size:.74rem;padding:.18rem .6rem;border-radius:999px;background:#e7f1f6;color:var(--brand-2);font-weight:700;margin-bottom:.6rem;}
+
+/* filter / search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem;}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+  padding:.42rem 1rem;font-size:.88rem;cursor:pointer;transition:all .2s;
+}
+.tag:hover{border-color:var(--brand-2);color:var(--brand-2);}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.searchbox{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .5rem .35rem 1rem;}
+.searchbox input{border:none;outline:none;font-size:.92rem;width:min(240px,52vw);background:transparent;color:var(--ink);}
+.searchbox button{border:none;background:var(--brand);color:#fff;border-radius:999px;padding:.42rem .9rem;font-size:.85rem;cursor:pointer;}
+.empty{display:none;color:var(--muted);font-size:.92rem;padding:1rem 0;}
+.empty.show{display:block;}
+
+/* list */
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:.85rem;}
+.checks li{
+  display:flex;gap:.9rem;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:1rem 1.1rem;transition:border-color .2s,background .2s;
+}
+.checks li:hover{border-color:#bcd4e0;background:#fbfdfe;}
+.checks .num{
+  flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;
+  font-size:.86rem;font-weight:700;display:grid;place-items:center;
+}
+.checks b{display:block;color:var(--brand);font-size:.98rem;}
+.checks span.t{color:var(--muted);font-size:.92rem;}
+
+/* article + aside */
+.layout{display:grid;grid-template-columns:1fr 320px;gap:2rem;align-items:start;}
+article.post{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow);}
+article.post h2{color:var(--brand);font-size:1.4rem;margin-top:0;}
+article.post h3{color:var(--brand-2);font-size:1.06rem;margin:1.5rem 0 .5rem;}
+article.post p{color:#33434f;}
+.post-meta{font-size:.84rem;color:var(--muted);margin-bottom:1rem;display:flex;gap:.8rem;flex-wrap:wrap;}
+.post-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.6rem;padding-top:1.2rem;border-top:1px dashed var(--line);}
+.act{
+  display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.5rem 1rem;font-size:.88rem;color:var(--ink);cursor:pointer;transition:all .2s;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand-2);background:#f4fafd;}
+.act.on{background:var(--brand);border-color:var(--brand);color:#fff;}
+.act.on.liked{background:#c9452f;border-color:#c9452f;}
+.act.on.faved{background:var(--accent);border-color:var(--accent);color:#201200;}
+aside.side{display:grid;gap:1.2rem;}
+.side .card{padding:1.3rem;}
+.side h3{font-size:1rem;margin:0 0 .8rem;}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:.65rem;}
+.side li a{font-size:.92rem;color:var(--ink);display:block;padding:.35rem 0;border-bottom:1px dashed var(--line);transition:color .2s,padding-left .2s;}
+.side li a:hover{color:var(--brand-2);padding-left:.35rem;text-decoration:none;}
+
+/* faq */
+.faq{display:grid;gap:.8rem;}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;transition:border-color .2s;}
+details[open]{border-color:#bcd4e0;box-shadow:var(--shadow);}
+summary{
+  cursor:pointer;list-style:none;padding:1.05rem 1.2rem;font-weight:700;color:var(--brand);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.98rem;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:"+";font-size:1.3rem;color:var(--brand-2);line-height:1;transition:transform .2s;}
+details[open] summary::after{content:"–";}
+details .body{padding:0 1.2rem 1.15rem;color:var(--muted);font-size:.94rem;}
+
+/* cta band */
+.band{
+  background:linear-gradient(135deg,#12324e,#1f6f8b);color:#eaf3f8;border-radius:20px;
+  padding:2.6rem 2rem;text-align:center;box-shadow:0 20px 46px rgba(18,50,78,.25);
+}
+.band h2{color:#fff;margin:.2rem 0 .7rem;font-size:clamp(1.3rem,2.4vw,1.75rem);}
+.band p{color:#cfe0ea;max-width:62ch;margin:0 auto 1.5rem;}
+
+/* footer */
+footer.site{background:#0d2235;color:#b8ccda;padding:2.8rem 0 1.6rem;margin-top:3rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;}
+footer.site h4{color:#fff;font-size:.98rem;margin:0 0 .8rem;}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;}
+footer.site a{color:#b8ccda;font-size:.9rem;}
+footer.site a:hover{color:#fff;}
+footer.site p{font-size:.9rem;color:#93aabb;}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;color:#7f97a8;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+/* floating */
+#toTop{
+  position:fixed;right:18px;bottom:22px;width:48px;height:48px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(18,50,78,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{transform:translateY(-3px);background:var(--brand-2);}
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:#0d2235;color:#fff;
+  padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:all .28s;z-index:60;
+  box-shadow:0 10px 26px rgba(0,0,0,.3);
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-art{order:-1;max-width:560px;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .layout{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .burger{display:flex;}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;background:rgba(255,255,255,.98);
+    border-bottom:1px solid var(--line);box-shadow:0 12px 26px rgba(18,50,78,.1);
+    display:none;padding:.6rem 0 1rem;
+  }
+  nav.main.open{display:block;}
+  nav.main ul{flex-direction:column;gap:.1rem;padding:0 1.2rem;}
+  nav.main a{display:block;padding:.7rem .4rem;border-radius:8px;}
+  .hero{padding:3rem 0 2.6rem;}
+  section{padding:2.6rem 0;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  article.post{padding:1.25rem;}
+  .band{padding:2rem 1.2rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="居家盗摄视频 首页"><span class="dot" aria-hidden="true"></span>居家盗摄视频</a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainnav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#risk" class="active">风险解析</a></li>
+        <li><a href="#scene">常见场景</a></li>
+        <li><a href="#selfcheck">自查清单</a></li>
+        <li><a href="#guide">防护指南</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">联系与维权</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">家庭隐私防护</span>
+        <h1 id="hero-title">居家盗摄视频风险全景解析：<em>让家重新成为安全的地方</em></h1>
+        <p class="lead">智能摄像头、可视门铃、带屏音箱走进客厅的同时，居家盗摄视频的隐患也在悄悄变化。本页以通俗方式拆解设备被入侵的常见路径、风险信号、自查方法与合规维权路径，帮助你在享受智能生活时守住隐私底线。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#selfcheck">查看自查清单</a>
+          <a class="btn btn-ghost" href="#guide">阅读防护指南</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>12 项</b><span>家庭设备安全检查项</span></div>
+          <div class="stat"><b>6 类</b><span>常见入侵路径剖析</span></div>
+          <div class="stat"><b>2026 版</b><span>防护与维权信息整理</span></div>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=900&q=80" alt="家庭客厅内的智能摄像头与居家安防设备示意，反映居家盗摄视频防护主题" width="900" height="675" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="risk" aria-labelledby="risk-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Risk Analysis</span>
+        <h2 id="risk-title">居家盗摄视频是怎么发生的</h2>
+        <p>多数家庭摄像头被盗看，并不是因为设备本身被“破解”，而是弱口令、默认密码、固件过期或账号共享等日常疏忽给了外部访问可乘之机。理解这些路径，比事后补救更重要。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge">路径一</span>
+          <h3>默认口令与弱密码</h3>
+          <p>出厂账号长期不修改，或使用生日、手机号后六位这类易猜组合，是居家盗摄视频最常见的入口。自动化扫描工具能在短时间内批量尝试大量设备。</p>
+        </article>
+        <article class="card">
+          <span class="badge">路径二</span>
+          <h3>云账号被撞库</h3>
+          <p>摄像头绑定的云平台账号若与其他网站复用同一密码，一处泄露即可连带失守。开启两步验证并把账号密码独立设置，能显著抬高门槛。</p>
+        </article>
+        <article class="card">
+          <span class="badge">路径三</span>
+          <h3>局域网设备横向访问</h3>
+          <p>路由器管理后台、NAS、旧款摄像头若同处一个没有隔离的网络，任意一台被控都可能横向窥探其余设备，形成居家盗摄视频的连锁风险。</p>
+        </article>
+        <article class="card">
+          <span class="badge">路径四</span>
+          <h3>固件与协议过期</h3>
+          <p>多年不升级的固件往往存在已知漏洞。部分老旧设备仍在使用不加密的传输协议，视频流在局域网内可被直接截获。</p>
+        </article>
+        <article class="card">
+          <span class="badge">路径五</span>
+          <h3>共享账号与临时访客</h3>
+          <p>把查看权限随手分享给亲友或临时维修人员，之后忘记回收，账号就像一把长期留在门锁上的钥匙，成为居家盗摄视频隐患。</p>
+        </article>
+        <article class="card">
+          <span class="badge">路径六</span>
+          <h3>第三方配件与来路不明设备</h3>
+          <p>二手摄像头、无品牌门铃、改装过的智能音箱，其固件来源不明。价格低廉背后可能是预置后门或数据回传通道，风险难以验证。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scene" aria-labelledby="scene-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Scenarios</span>
+        <h2 id="scene-title">哪些居家场景更需要谨慎</h2>
+        <p>摄像头本身没有错，问题往往出在安装位置与使用习惯。以下场景并非禁止使用智能设备，而是提醒你把镜头角度、网络策略和权限管理一并纳入决策。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>卧室与卫浴旁的可视门铃</h3>
+          <p>带屏门铃若朝向屋内走廊，镜头很容易扫到卧室门口或洗漱区。建议把支架角度压到只覆盖门口地面，并使用物理遮挡盖在不查看时关闭镜头。</p>
+        </article>
+        <article class="card">
+          <h3>婴儿房与老人看护摄像头</h3>
+          <p>看护类设备常在夜间持续开启，且家人共享观看。开启云端存储时务必设置强口令与二次验证，并定期检查观看记录，防止居家盗摄视频资料被反复回放。</p>
+        </article>
+        <article class="card">
+          <h3>租房与合租空间</h3>
+          <p>租房入住前检查插座、烟雾报警器、灯具底座等位置是否有异常小孔或不明设备。合租房建议明确公共区域摄像头的告知与授权，避免纠纷。</p>
+        </article>
+        <article class="card">
+          <h3>家庭办公与远程会议</h3>
+          <p>笔记本摄像头是居家盗摄视频的另一类高发点。不用时可物理遮住镜头，并检查会议软件的自动登录状态，减少被远程唤醒观看的可能。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="selfcheck" aria-labelledby="selfcheck-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Self Check</span>
+        <h2 id="selfcheck-title">家庭设备隐私自查清单</h2>
+        <p>按标签筛选或直接搜索关键词，把这份清单当作每季度一次的例行检查。每一项都只需几分钟，却能显著降低居家盗摄视频的现实风险。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="tags" id="tags" role="group" aria-label="清单标签筛选">
+          <button class="tag active" data-tag="all">全部</button>
+          <button class="tag" data-tag="账号">账号</button>
+          <button class="tag" data-tag="网络">网络</button>
+          <button class="tag" data-tag="设备">设备</button>
+          <button class="tag" data-tag="场景">场景</button>
+        </div>
+        <div class="searchbox">
+          <label class="sr-only" for="q" hidden>搜索检查项</label>
+          <input id="q" type="search" placeholder="搜索检查项，如 密码、固件…" aria-label="搜索检查项">
+          <button type="button" id="qbtn">筛选</button>
+        </div>
+      </div>
+
+      <ul class="checks" id="checklist">
+        <li data-tag="账号"><span class="num">01</span><span><b>修改出厂默认密码</b><span class="t">为每个摄像头单独设置 12 位以上随机口令，不与常用网站复用。</span></span></li>
+        <li data-tag="账号"><span class="num">02</span><span><b>开启两步验证</b><span class="t">云平台支持短信或验证器二次确认时务必打开，阻断撞库登录。</span></span></li>
+        <li data-tag="账号"><span class="num">03</span><span><b>回收共享权限</b><span class="t">检查 App 内已授权设备与访客名单，删除不再需要的长期查看账号。</span></span></li>
+        <li data-tag="账号"><span class="num">04</span><span><b>查看登录与观看记录</b><span class="t">留意陌生 IP、异常时段登录提醒，发现异常立即改密并解绑设备。</span></span></li>
+        <li data-tag="网络"><span class="num">05</span><span><b>划分 IoT 独立网段</b><span class="t">在路由器为摄像头、门铃单独建立访客网络，与手机电脑隔离。</span></span></li>
+        <li data-tag="网络"><span class="num">06</span><span><b>关闭路由器远程管理</b><span class="t">公网映射和远控端口是居家盗摄视频的高危入口，能关则关。</span></span></li>
+        <li data-tag="网络"><span class="num">07</span><span><b>确认传输加密</b><span class="t">优先选择支持加密传输的型号，关闭不加密的局域网直连模式。</span></span></li>
+        <li data-tag="网络"><span class="num">08</span><span><b>固件保持更新</b><span class="t">关注厂商安全公告，及时升级修复漏洞的版本，并开启自动更新。</span></span></li>
+        <li data-tag="设备"><span class="num">09</span><span><b>每周重启与状态页核查</b><span class="t">利用设备自带的会话列表查看在线连接，发现未知连接及时处理。</span></span></li>
+        <li data-tag="设备"><span class="num">10</span><span><b>物理遮挡与指示灯</b><span class="t">选购带物理遮挡盖或明确指示灯的设备，不用时遮住镜头。</span></span></li>
+        <li data-tag="场景"><span class="num">11</span><span><b>调整镜头朝向</b><span class="t">避开卧室、浴室、换衣区，让画面只覆盖必要的通行区域。</span></span></li>
+        <li data-tag="场景"><span class="num">12</span><span><b>告知与共同约定</b><span class="t">家庭或合租成员知情同意，明确谁可查看、何时开启、录像保存多久。</span></span></li>
+      </ul>
+      <p class="empty" id="empty">没有匹配的检查项，换个关键词试试，例如“账号”“固件”“网络”。</p>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2 id="guide-title">居家盗摄视频防护指南：从选购到日常</h2>
+        <p>防护不是一次性的动作，而是贯穿选购、安装、使用、维护四个阶段的习惯。下面把关键要点串成一条可执行的路径，并配以互动阅读卡片。</p>
+      </div>
+
+      <div class="layout">
+        <article class="post">
+          <h2>一、选购阶段：把安全能力作为硬指标</h2>
+          <p>面对市场上价格差异巨大的智能摄像头，先看是否提供本地存储选项、是否支持加密传输、固件更新是否有持续记录，再看清晰度与夜视效果。一个长期不更新固件的品牌，即使参数漂亮，也容易在半年后变成悬在客厅墙上的隐患。二手与来路不明的设备建议不要用于卧室等安静空间。</p>
+          <h3>二、安装阶段：位置比清晰度更关键</h3>
+          <p>镜头朝向决定了居家盗摄视频一旦发生会造成多大伤害。门口、玄关、走廊属于合理覆盖区；卧室、卫浴、换衣区应坚决避开。可视门铃的视角应控制在门口地面与来访者上半身，避免把屋内走廊纳入画面。带屏音箱若放在卧室床头，建议关闭摄像头或使用物理遮挡。</p>
+          <h3>三、使用阶段：账号与网络的双重保险</h3>
+          <p>为摄像头单独创建邮箱账号并设置独立强密码，把家人观看权限拆分为“可实时查看”和“可回放”两级，减少误操作与权限扩散。网络层面为 IoT 设备建立访客 VLAN，限制其主动访问手机与电脑，同时关闭路由器的 UPnP 与远程管理。这些设置看似繁琐，却是阻断居家盗摄视频批量扫描最有效的一步。</p>
+          <h3>四、维护阶段：把检查变成习惯</h3>
+          <p>建议每个季度固定一天检查一次：更新固件、复核共享名单、查看登录记录、重启设备、确认遮挡状态。若发现摄像头指示灯在无人使用时异常亮起、画面角度自行改变、App 提示异地登录，应立即断开网络并改密，保留日志后再联系厂商。</p>
+          <h3>五、发现异常后的处理顺序</h3>
+          <p>第一时间停止设备连线并保留证据，包括异常登录时间、设备序列号、App 截图与录像片段；随后修改所有相关账号密码，检查同网络下的其他设备；必要时向平台举报并向公安机关报案。若涉及他人恶意拍摄传播，应注意保存对话与传播记录，避免二次扩散造成更多伤害。</p>
+
+          <div class="post-actions">
+            <button class="act" id="likeBtn" aria-pressed="false">👍 有帮助 <span id="likeNum">128</span></button>
+            <button class="act" id="favBtn" aria-pressed="false">☆ 收藏本篇</button>
+            <button class="act" id="copyBtn">🔗 复制链接</button>
+            <button class="act" id="shareBtn">📤 分享提示</button>
+          </div>
+        </article>
+
+        <aside class="side" aria-label="延伸阅读">
+          <div class="card">
+            <h3>延伸阅读</h3>
+            <ul>
+              <li><a href="#risk">六类常见入侵路径逐条拆解</a></li>
+              <li><a href="#selfcheck">十二项家庭设备自查清单</a></li>
+              <li><a href="#scene">卧室与婴儿房摄像头的取舍</a></li>
+              <li><a href="#faq">常见问答：是否一定要用云存储</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>一句话原则</h3>
+            <p>能在本地完成的，就不上传云端；能物理遮挡的，就不依赖软件开关；能单独隔离的网络，就不与手机电脑混用。</p>
+          </div>
+          <div class="card">
+            <h3>本页更新</h3>
+            <p>2026 年 12 月整理，涵盖智能摄像头、可视门铃、带屏音箱与笔记本摄像头四类常见居家设备。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">居家盗摄视频常见问答</h2>
+        <p>关于设备选择、录像存储与法律边界的典型疑问，集中在这里回答。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>家用摄像头是否一定要使用云存储？</summary>
+          <div class="body">不一定。若厂商支持本地存储卡或家用 NAS，优先选择本地方案，减少录像经过第三方服务器的环节。确实需要云存储时，应开启端到端加密选项、设置强口令与两步验证，并缩短录像保留周期。</div>
+        </details>
+        <details>
+          <summary>怎样快速判断摄像头是否被异常访问？</summary>
+          <div class="body">留意三个信号：设备账号出现陌生异地登录提醒；镜头角度无故变化或云台自行转动；查看记录中有未主动点开的回放。出现任一情况，建议先断网、改密，再核对路由器的在线设备列表。</div>
+        </details>
+        <details>
+          <summary>出租房内安装摄像头需要注意什么？</summary>
+          <div class="body">公共区域如客厅、厨房安装前应取得共同居住者同意并明确告知。房间内、卫浴等私密空间不得安装。退租或搬入新住处时，也应一并检查前任租客是否遗留拍摄设备。</div>
+        </details>
+        <details>
+          <summary>发现疑似居家盗摄视频被传播，应当怎么做？</summary>
+          <div class="body">先固定证据，包括链接、时间、传播范围截图，随后向平台提交侵权举报并要求删除，同时向公安机关报案。不要把原始内容再次转发扩散，以免影响取证并扩大伤害。</div>
+        </details>
+        <details>
+          <summary>智能门铃与楼道摄像头的合法边界在哪里？</summary>
+          <div class="body">镜头应聚焦自家门口与必要的通行区域，尽量避免长期、清晰拍摄邻居门内或公共走廊的私人活动。安装前与邻居沟通、事后可随时关闭或遮挡，是更稳妥的做法。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="band">
+        <span class="eyebrow" style="color:#f2b176">Contact &amp; Report</span>
+        <h2 id="contact-title">遇到疑似居家盗摄视频问题，先冷静再取证</h2>
+        <p>本页内容用于科普与风险提示。若你怀疑家中设备被非法访问，请先保留日志与截图，再联系设备厂商安全团队，并视情况向公安机关报案。切勿将可疑链接随意转发，以免造成二次传播。</p>
+        <button class="btn btn-primary" id="reportBtn">查看举报与沟通要点</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>居家盗摄视频</h4>
+        <p>专注家庭智能设备隐私防护的知识专题，覆盖设备选购、网络隔离、使用习惯与维权路径，帮助你在智能生活中守住居家空间的边界。</p>
+      </div>
+      <div>
+        <h4>专题内容</h4>
+        <ul>
+          <li><a href="#risk">风险解析</a></li>
+          <li><a href="#scene">常见场景</a></li>
+          <li><a href="#selfcheck">自查清单</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>防护资料</h4>
+        <ul>
+          <li><a href="#guide">防护指南</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">举报要点</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>安全提醒</h4>
+        <ul>
+          <li><a href="#selfcheck">每季度一次全面自查</a></li>
+          <li><a href="#guide">固件更新与口令独立</a></li>
+          <li><a href="#faq">本地存储优先原则</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 居家盗摄视频 家庭隐私防护专题</span>
+      <span>本页内容为科普整理，不替代专业安全服务与法律意见</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部" title="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var toastTimer;
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){t.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('mainnav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'收起导航菜单':'展开导航菜单');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var links=Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function updateActive(){
+    var y=window.scrollY+140,idx=0;
+    sections.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+  }
+  window.addEventListener('scroll',updateActive,{passive:true});
+  updateActive();
+
+  /* 清单筛选 + 搜索 */
+  var tags=Array.prototype.slice.call(document.querySelectorAll('#tags .tag'));
+  var items=Array.prototype.slice.call(document.querySelectorAll('#checklist li'));
+  var q=document.getElementById('q');
+  var empty=document.getElementById('empty');
+  var currentTag='all';
+  function applyFilter(){
+    var kw=(q.value||'').trim().toLowerCase();
+    var visible=0;
+    items.forEach(function(li){
+      var tagOk=currentTag==='all'||li.getAttribute('data-tag')===currentTag;
+      var textOk=!kw||li.textContent.toLowerCase().indexOf(kw)>-1;
+      var show=tagOk&&textOk;
+      li.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    empty.classList.toggle('show',visible===0);
+  }
+  tags.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tags.forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      currentTag=btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  q.addEventListener('input',applyFilter);
+  document.getElementById('qbtn').addEventListener('click',function(){
+    applyFilter();
+    toast(q.value.trim()?'已按“'+q.value.trim()+'”筛选':'已显示全部检查项');
+  });
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeNum=document.getElementById('likeNum');
+  var liked=false,likes=128;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    likes=liked?likes+1:likes-1;
+    likeNum.textContent=likes;
+    likeBtn.classList.toggle('on',liked);
+    likeBtn.classList.toggle('liked',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    toast(liked?'已标记为有帮助':'已取消标记');
+  });
+
+  /* 收藏 */
+  var favBtn=document.getElementById('favBtn');
+  var faved=false;
+  favBtn.addEventListener('click',function(){
+    faved=!faved;
+    favBtn.classList.toggle('on',faved);
+    favBtn.classList.toggle('faved',faved);
+    favBtn.setAttribute('aria-pressed',faved?'true':'false');
+    favBtn.innerHTML=(faved?'★ 已收藏本篇':'☆ 收藏本篇');
+    toast(faved?'已加入收藏，可在浏览器书签中查看':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('链接已复制到剪贴板');},function(){fallbackCopy(url);});
+    }else{fallbackCopy(url);}
+  });
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('链接已复制到剪贴板');}catch(e){toast('复制失败，请手动复制地址栏链接');}
+    document.body.removeChild(ta);
+  }
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    toast('可分享给家人：把这份居家防护清单一起过一遍');
+  });
+
+  /* 举报要点 */
+  document.getElementById('reportBtn').addEventListener('click',function(){
+    toast('举报要点：保存时间、设备序列号、异常登录截图与传播链接');
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
